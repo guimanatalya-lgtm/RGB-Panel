@@ -90,79 +90,15 @@ const SnowEffect = () => {
 export default function CheatMenu() {
   const [activeTheme, setActiveTheme] = useState<ThemeColor>("blue");
   const [activeFeatures, setActiveFeatures] = useState<Record<string, boolean>>({});
-  const [launchState, setLaunchState] = useState<"idle" | "garena" | "loading">("idle");
 
   const toggleFeature = (id: string) => {
     setActiveFeatures((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
-  const launchGame = () => {
-    setLaunchState("garena");
-    setTimeout(() => {
-      setLaunchState("loading");
-    }, 2500);
   };
 
   const currentTheme = themeConfig[activeTheme];
 
   return (
     <div className="min-h-screen w-full bg-black flex items-center justify-center p-4 relative overflow-hidden font-sans">
-      {/* Game Launch Overlay */}
-      <AnimatePresence>
-        {launchState !== "idle" && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center"
-          >
-            {launchState === "garena" && (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                className="flex flex-col items-center"
-              >
-                <div className="flex gap-1 mb-4">
-                   <div className="w-8 h-8 bg-orange-600 rounded-tl-xl rounded-br-xl" />
-                   <div className="w-8 h-8 bg-orange-600 rounded-tl-xl rounded-br-xl opacity-80" />
-                   <div className="w-8 h-8 bg-orange-600 rounded-tl-xl rounded-br-xl opacity-60" />
-                </div>
-                <h1 className="text-white font-bold text-4xl tracking-widest font-sans">GARENA</h1>
-              </motion.div>
-            )}
-
-            {launchState === "loading" && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="w-full h-full relative"
-              >
-                {/* Background Image Placeholder */}
-                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2670&auto=format&fit=crop')] bg-cover bg-center opacity-40" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50" />
-                
-                <div className="absolute bottom-10 left-0 right-0 px-10 flex flex-col gap-2">
-                  <h2 className="text-white text-2xl font-display font-bold italic tracking-wider mb-2">LOADING...</h2>
-                  <div className="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: "0%" }}
-                      animate={{ width: "100%" }}
-                      transition={{ duration: 4, ease: "easeInOut" }}
-                      className="h-full bg-yellow-500"
-                    />
-                  </div>
-                  <p className="text-zinc-500 text-xs text-center mt-2">Carregando recursos... (Simulação)</p>
-                </div>
-
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
-                   <h1 className="text-6xl font-black text-white italic drop-shadow-lg font-display text-shadow">FREE FIRE</h1>
-                </div>
-              </motion.div>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* Snow Effect */}
       <SnowEffect />
 
@@ -315,7 +251,7 @@ export default function CheatMenu() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            onClick={launchGame}
+            onClick={() => window.open('https://play.google.com/store/apps/details?id=com.dts.freefireth', '_blank')}
             className={cn(
               "w-full py-4 rounded-lg font-black font-display text-xl uppercase tracking-widest relative overflow-hidden group transition-all duration-300",
               "border-2 shadow-[0_0_20px_rgba(0,0,0,0.5)]",
