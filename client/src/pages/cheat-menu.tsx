@@ -87,12 +87,53 @@ const SnowEffect = () => {
   );
 };
 
+import { useToast } from "@/hooks/use-toast";
+
 export default function CheatMenu() {
+  const { toast } = useToast();
   const [activeTheme, setActiveTheme] = useState<ThemeColor>("blue");
   const [activeFeatures, setActiveFeatures] = useState<Record<string, boolean>>({});
 
-  const toggleFeature = (id: string) => {
-    setActiveFeatures((prev) => ({ ...prev, [id]: !prev[id] }));
+  const toggleFeature = (id: string, label: string) => {
+    setActiveFeatures((prev) => {
+      const newState = !prev[id];
+      toast({
+        title: newState ? "Função Ativada" : "Função Desativada",
+        description: `${label} ${newState ? "ativado" : "desativado"} com sucesso.`,
+        className: "bg-zinc-950 border-zinc-800 text-white",
+      });
+      return { ...prev, [id]: newState };
+    });
+  };
+
+  const handleInject = () => {
+    const activeList = features
+      .filter((f) => activeFeatures[f.id])
+      .map((f) => f.label);
+
+    if (activeList.length === 0) {
+      toast({
+        title: "Nenhuma função selecionada",
+        description: "Selecione pelo menos uma função para injetar.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    toast({
+      title: "Funções Injetadas",
+      description: (
+        <div className="flex flex-col gap-1">
+          <span>As seguintes funções foram injetadas:</span>
+          <ul className="list-disc list-inside text-xs text-zinc-400">
+            {activeList.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+        </div>
+      ),
+      className: "bg-zinc-950 border-zinc-800 text-white",
+    });
   };
 
   const currentTheme = themeConfig[activeTheme];
@@ -185,7 +226,7 @@ export default function CheatMenu() {
                 key={feature.id}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                onClick={() => toggleFeature(feature.id)}
+                onClick={() => toggleFeature(feature.id, feature.label)}
                 className={cn(
                   "group relative flex items-center justify-between p-4 rounded-lg border cursor-pointer transition-all duration-300 overflow-hidden",
                   isActive 
@@ -251,7 +292,7 @@ export default function CheatMenu() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => window.open('https://play.google.com/store/apps/details?id=com.dts.freefireth', '_blank')}
+            onClick={handleInject}
             className={cn(
               "w-full py-4 rounded-lg font-black font-display text-xl uppercase tracking-widest relative overflow-hidden group transition-all duration-300",
               "border-2 shadow-[0_0_20px_rgba(0,0,0,0.5)]",
@@ -263,7 +304,7 @@ export default function CheatMenu() {
             <div className="absolute inset-0 bg-white/40 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
             <span className="relative z-10 flex items-center justify-center gap-2">
               <Crosshair className="w-6 h-6" />
-              ABRIR FREE FIRE
+              INJETAR FUNÇÕES
             </span>
           </motion.button>
         </div>
