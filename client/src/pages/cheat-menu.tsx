@@ -288,7 +288,7 @@ export default function CheatMenu() {
         </div>
 
         {/* Launch Button */}
-        <div className="px-6 pb-2">
+        <div className="px-6 pb-2 flex flex-col gap-3">
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
@@ -305,6 +305,20 @@ export default function CheatMenu() {
             <span className="relative z-10 flex items-center justify-center gap-2">
               <Crosshair className="w-6 h-6" />
               INJETAR FUNÇÕES
+            </span>
+          </motion.button>
+
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => window.open('https://play.google.com/store/apps/details?id=com.dts.freefireth', '_blank')}
+            className={cn(
+              "w-full py-4 rounded-lg font-bold font-display text-lg uppercase tracking-widest relative overflow-hidden group transition-all duration-300",
+              "border border-zinc-700 bg-black/40 hover:bg-black/60 text-zinc-300 hover:text-white"
+            )}
+          >
+             <span className="relative z-10 flex items-center justify-center gap-2">
+              ABRIR FREE FIRE
             </span>
           </motion.button>
         </div>
