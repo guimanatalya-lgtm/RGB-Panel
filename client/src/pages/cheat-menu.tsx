@@ -142,7 +142,7 @@ export default function CheatMenu() {
             </span>
           </h1>
           <p className="text-zinc-500 text-center text-xs uppercase tracking-[0.2em] mt-2 font-medium">
-            Painel de Controle v2.0
+            Bl Snow & Boltz & Stark C++
           </p>
         </div>
 
