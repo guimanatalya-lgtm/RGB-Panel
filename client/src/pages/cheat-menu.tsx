@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, Cpu, Crosshair, Zap, BarChart2 } from "lucide-react";
+import { Check, Cpu, Crosshair, Zap, BarChart2, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type ThemeColor = "blue" | "green" | "red" | "purple" | "yellow";
@@ -319,6 +319,21 @@ export default function CheatMenu() {
           >
              <span className="relative z-10 flex items-center justify-center gap-2">
               ABRIR FREE FIRE
+            </span>
+          </motion.button>
+
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => window.open('https://discord.gg/havencheats', '_blank')}
+            className={cn(
+              "w-full py-4 rounded-lg font-bold font-display text-lg uppercase tracking-widest relative overflow-hidden group transition-all duration-300",
+              "border border-indigo-900/50 bg-indigo-950/20 hover:bg-indigo-900/40 text-indigo-300 hover:text-indigo-100"
+            )}
+          >
+             <span className="relative z-10 flex items-center justify-center gap-2">
+              <MessageCircle className="w-5 h-5" />
+              DISCORD
             </span>
           </motion.button>
         </div>
