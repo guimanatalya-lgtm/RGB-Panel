@@ -246,6 +246,28 @@ export default function CheatMenu() {
           })}
         </div>
 
+        {/* Launch Button */}
+        <div className="px-6 pb-2">
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => window.open('https://play.google.com/store/apps/details?id=com.dts.freefireth', '_blank')}
+            className={cn(
+              "w-full py-4 rounded-lg font-black font-display text-xl uppercase tracking-widest relative overflow-hidden group transition-all duration-300",
+              "border-2 shadow-[0_0_20px_rgba(0,0,0,0.5)]",
+              currentTheme.bg,
+              currentTheme.border,
+              "text-black" // Contrast for filled button
+            )}
+          >
+            <div className="absolute inset-0 bg-white/40 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+            <span className="relative z-10 flex items-center justify-center gap-2">
+              <Crosshair className="w-6 h-6" />
+              ABRIR FREE FIRE
+            </span>
+          </motion.button>
+        </div>
+
         {/* Footer Status */}
         <div className="px-6 pb-6 pt-2">
           <div className="flex items-center justify-between text-[10px] text-zinc-600 uppercase tracking-widest font-mono">
