@@ -55,6 +55,38 @@ const features = [
   { id: "nolag", label: "Remover Lag", icon: Cpu },
 ];
 
+const SnowEffect = () => {
+  const flakes = Array.from({ length: 50 });
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
+      {flakes.map((_, i) => (
+        <motion.div
+          key={i}
+          initial={{
+            y: -20,
+            x: Math.random() * (typeof window !== "undefined" ? window.innerWidth : 1000),
+            opacity: 0,
+          }}
+          animate={{
+            y: typeof window !== "undefined" ? window.innerHeight + 20 : 1000,
+            opacity: [0, 0.8, 0],
+          }}
+          transition={{
+            duration: Math.random() * 5 + 3,
+            repeat: Infinity,
+            delay: Math.random() * 5,
+            ease: "linear",
+          }}
+          className="absolute w-1 h-1 bg-white rounded-full blur-[1px]"
+          style={{
+            left: 0, // Position is handled by initial x
+          }}
+        />
+      ))}
+    </div>
+  );
+};
+
 export default function CheatMenu() {
   const [activeTheme, setActiveTheme] = useState<ThemeColor>("blue");
   const [activeFeatures, setActiveFeatures] = useState<Record<string, boolean>>({});
@@ -67,6 +99,9 @@ export default function CheatMenu() {
 
   return (
     <div className="min-h-screen w-full bg-black flex items-center justify-center p-4 relative overflow-hidden font-sans">
+      {/* Snow Effect */}
+      <SnowEffect />
+
       {/* Background Grid & Ambient Light */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#111_1px,transparent_1px),linear-gradient(to_bottom,#111_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
       
