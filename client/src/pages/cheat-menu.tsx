@@ -58,7 +58,7 @@ const features = [
 const SnowEffect = () => {
   const flakes = Array.from({ length: 50 });
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
+    <div className="absolute inset-0 pointer-events-none overflow-hidden z-50">
       {flakes.map((_, i) => (
         <motion.div
           key={i}
